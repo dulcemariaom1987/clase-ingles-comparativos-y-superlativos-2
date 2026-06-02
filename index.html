@@ -1,0 +1,957 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#0066FF;--blue-dark:#0044CC;--blue-light:#E8F0FF;--blue-xlight:#F0F5FF;
+  --fuchsia:#E800A8;--fuchsia-dark:#B5007F;--fuchsia-light:#FFE8F7;--fuchsia-xlight:#FFF0FA;
+  --bg:#F6F8FF;--surface:#FFFFFF;--surface2:#F0F4FF;
+  --text:#0A0A2E;--text2:#2A2A5E;--text3:#6060A0;
+  --border:#C8D8FF;--radius:16px;--radius-sm:10px;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap');
+body{font-family:'Plus Jakarta Sans','Segoe UI',sans-serif}
+
+.hero{background:#050520;color:#fff;padding:40px 24px 36px;text-align:center;position:relative;overflow:hidden}
+.hero-circle1{position:absolute;top:-80px;left:-80px;width:280px;height:280px;border-radius:50%;background:rgba(0,102,255,0.12);pointer-events:none}
+.hero-circle2{position:absolute;bottom:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(232,0,168,0.12);pointer-events:none}
+.hero-badge{display:inline-block;background:rgba(0,102,255,0.25);border:1.5px solid var(--blue);color:#7EB8FF;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:6px 18px;border-radius:100px;margin-bottom:18px}
+.hero h1{font-size:clamp(26px,5.5vw,46px);font-weight:900;line-height:1.1;margin-bottom:12px}
+.hero h1 .bl{color:#5599FF}
+.hero h1 .fu{color:#FF55CC}
+.hero-sub{font-size:15px;color:rgba(255,255,255,0.65);max-width:460px;margin:0 auto 24px;line-height:1.6}
+.hero-meta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.mpill{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:100px;padding:8px 18px;font-size:13px;font-weight:700;color:rgba(255,255,255,0.85)}
+
+.prog-bar{background:#08082A;padding:12px 24px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;border-bottom:2px solid rgba(0,102,255,0.25)}
+.prog-lbl{font-size:12px;font-weight:800;color:#5599FF;white-space:nowrap}
+.prog-track{flex:1;height:6px;background:rgba(255,255,255,0.08);border-radius:100px;overflow:hidden}
+.prog-fill{height:100%;background:#0066FF;border-radius:100px;transition:width .5s;width:0%}
+.prog-pct{font-size:12px;font-weight:800;color:rgba(255,255,255,0.5);min-width:34px}
+
+.nav{display:flex;gap:8px;padding:20px 20px 0;flex-wrap:wrap;justify-content:center}
+.nb{border:2px solid var(--border);background:var(--surface);color:var(--text2);font-family:inherit;font-size:13px;font-weight:800;padding:9px 16px;border-radius:100px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px}
+.nb:hover{border-color:var(--blue);color:var(--blue-dark)}
+.nb.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.nb .nn{width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,0.1);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+
+.sec{display:none;padding:24px;max-width:760px;margin:0 auto;animation:fadeUp .3s ease}
+.sec.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+.stag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:16px}
+.stag-blue{background:var(--blue-light);color:var(--blue-dark)}
+.stag-fuchsia{background:var(--fuchsia-light);color:var(--fuchsia-dark)}
+.stag-purple{background:#F0EEFF;color:#5533CC}
+
+.stitle{font-size:clamp(21px,4vw,30px);font-weight:900;color:var(--text);margin-bottom:8px;line-height:1.2}
+.ssub{font-size:15px;color:var(--text2);margin-bottom:24px;line-height:1.65}
+
+.card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:20px}
+.card-bl{border-left:5px solid var(--blue);border-radius:0;border-radius:var(--radius-sm);border-left-width:5px}
+.card-fu{border-left:5px solid var(--fuchsia);border-radius:var(--radius-sm);border-left-width:5px}
+
+.gram-box{background:#050520;border-radius:var(--radius);padding:28px;color:#fff;margin:18px 0;position:relative;overflow:hidden;border:1.5px solid rgba(0,102,255,0.3)}
+.gram-box h3{color:#5599FF;font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.formula{background:rgba(0,102,255,0.12);border:1.5px solid rgba(0,102,255,0.35);border-radius:var(--radius-sm);padding:16px 20px;font-size:clamp(15px,2.8vw,20px);font-weight:800;text-align:center;color:#fff;margin:12px 0;letter-spacing:.5px}
+.formula .bl{color:#5599FF}
+.formula .fu{color:#FF55CC}
+.formula .gn{color:#88EE88}
+.flabel{font-size:12px;color:rgba(255,255,255,0.45);text-align:center;margin-top:4px;margin-bottom:8px}
+
+.eg-row{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.05);border-radius:var(--radius-sm);padding:12px 15px;margin:8px 0}
+.eg-row .eng{font-size:15px;font-weight:700;color:#5599FF;flex:1}
+.eg-row .spa{font-size:13px;color:rgba(255,255,255,0.55)}
+.pbt{background:rgba(0,102,255,0.2);border:1.5px solid #5599FF;color:#5599FF;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .2s;font-size:15px}
+.pbt:hover{background:#0066FF;color:#fff;transform:scale(1.1)}
+.pbt-fu{border-color:#FF55CC;color:#FF55CC;background:rgba(232,0,168,0.15)}
+.pbt-fu:hover{background:#E800A8;color:#fff}
+
+.audio-player{background:#050520;border:2px solid rgba(0,102,255,0.4);border-radius:var(--radius);padding:20px 22px;color:#fff;display:flex;align-items:center;gap:14px;margin:16px 0;cursor:pointer;transition:all .2s}
+.audio-player:hover{border-color:var(--blue)}
+.audio-player.fu-player{border-color:rgba(232,0,168,0.4)}
+.audio-player.fu-player:hover{border-color:var(--fuchsia)}
+.abtn{width:50px;height:50px;border-radius:50%;background:rgba(0,102,255,0.2);border:2px solid #5599FF;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;transition:all .2s}
+.fu-player .abtn{background:rgba(232,0,168,0.2);border-color:#FF55CC}
+.audio-player:hover .abtn{background:rgba(0,102,255,0.4)}
+.fu-player:hover .abtn{background:rgba(232,0,168,0.35)}
+.ainfo .atitle{font-size:14px;font-weight:800;margin-bottom:3px}
+.ainfo .asub{font-size:12px;opacity:.65}
+.awave{display:flex;align-items:center;gap:3px;height:22px}
+.awave span{display:block;width:3px;background:rgba(100,150,255,0.7);border-radius:2px;animation:wv 1.2s ease-in-out infinite}
+.awave.fu span{background:rgba(255,100,200,0.7)}
+.awave span:nth-child(1){height:6px;animation-delay:0s}
+.awave span:nth-child(2){height:14px;animation-delay:.15s}
+.awave span:nth-child(3){height:22px;animation-delay:.3s}
+.awave span:nth-child(4){height:12px;animation-delay:.45s}
+.awave span:nth-child(5){height:8px;animation-delay:.6s}
+.awave span:nth-child(6){height:18px;animation-delay:.75s}
+.awave span:nth-child(7){height:5px;animation-delay:.9s}
+@keyframes wv{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.5)}}
+.awave.paused span{animation-play-state:paused}
+
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin:16px 0}
+.vc{background:var(--surface2);border:2px solid var(--border);border-radius:var(--radius-sm);padding:14px;text-align:center;cursor:pointer;transition:all .2s;position:relative}
+.vc:hover{border-color:var(--blue);transform:translateY(-2px)}
+.vc.flipped{background:var(--blue-light);border-color:var(--blue)}
+.vc .wrd{font-size:17px;font-weight:900;color:var(--text);display:block;margin-bottom:3px}
+.vc .ph{font-size:11px;color:var(--text3);font-style:italic;margin-bottom:5px;display:block}
+.vc .tr{font-size:13px;font-weight:700;color:var(--blue-dark);display:none}
+.vc.flipped .tr{display:block}
+.vc .pm{position:absolute;top:7px;right:7px;background:var(--blue);color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:900}
+
+.reading-text{background:var(--surface2);border:2px solid var(--border);border-radius:var(--radius);padding:22px;font-size:15px;line-height:2;color:var(--text);margin:16px 0}
+.hl{background:rgba(0,102,255,0.12);border-bottom:2.5px solid var(--blue);border-radius:4px;padding:0 2px;font-weight:700;color:var(--blue-dark);cursor:help;position:relative}
+.hl-fu{background:rgba(232,0,168,0.1);border-bottom-color:var(--fuchsia);color:var(--fuchsia-dark)}
+.tooltip{position:relative}
+.tooltip:hover::after{content:attr(data-tip);position:absolute;bottom:110%;left:50%;transform:translateX(-50%);background:#050520;color:#fff;font-size:12px;padding:6px 10px;border-radius:8px;white-space:nowrap;z-index:50;pointer-events:none;font-weight:600}
+
+.qblock{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-sm);padding:20px;margin:12px 0;transition:border-color .2s}
+.qblock:hover{border-color:var(--blue)}
+.qnum{font-size:11px;font-weight:900;color:var(--blue-dark);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.qtext{font-size:15px;font-weight:700;color:var(--text);margin-bottom:14px;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{border:2px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;cursor:pointer;font-size:14px;font-weight:600;color:var(--text2);transition:all .2s;text-align:left;background:var(--surface);font-family:inherit;display:flex;align-items:center;gap:10px}
+.opt:hover{border-color:var(--blue);color:var(--blue-dark);background:var(--blue-xlight)}
+.opt.ok{border-color:#22C55E;background:#F0FDF4;color:#15803D}
+.opt.bad{border-color:#EF4444;background:#FFF5F5;color:#B91C1C}
+.ol{width:26px;height:26px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0;color:var(--blue-dark)}
+
+.warea{width:100%;border:2px solid var(--border);border-radius:var(--radius-sm);padding:14px;font-size:16px;font-family:inherit;color:var(--text);background:var(--surface2);resize:vertical;min-height:46px;transition:border-color .2s;line-height:1.6}
+.warea:focus{outline:none;border-color:var(--blue);background:#fff}
+.wprompt{font-size:14px;font-weight:700;color:var(--text2);margin-bottom:7px}
+.chkbtn{border:none;border-radius:var(--radius-sm);padding:11px 22px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .2s;margin-top:10px}
+.chkbtn-bl{background:var(--blue);color:#fff}
+.chkbtn-bl:hover{background:var(--blue-dark);transform:translateY(-1px)}
+.chkbtn-fu{background:var(--fuchsia);color:#fff}
+.chkbtn-fu:hover{background:var(--fuchsia-dark);transform:translateY(-1px)}
+.chkbtn-pu{background:#7733EE;color:#fff}
+.chkbtn-pu:hover{background:#5522CC}
+.fb{display:none;margin-top:10px;padding:13px 17px;border-radius:var(--radius-sm);font-size:14px;font-weight:700;line-height:1.5}
+.fb.show{display:block}
+.fb.good{background:#F0FDF4;border:2px solid #86EFAC;color:#15803D}
+.fb.bad{background:#FFF5F5;border:2px solid #FCA5A5;color:#B91C1C}
+.fb.info{background:var(--blue-light);border:2px solid var(--blue);color:var(--blue-dark)}
+
+.tip{background:var(--fuchsia-light);border:2px solid rgba(232,0,168,0.25);border-radius:var(--radius-sm);padding:16px 20px;margin:16px 0;display:flex;gap:13px;align-items:flex-start}
+.tip-ico{font-size:26px;flex-shrink:0;line-height:1.2}
+.tip h4{font-size:14px;font-weight:800;color:var(--fuchsia-dark);margin-bottom:4px}
+.tip p{font-size:13px;color:var(--text2);line-height:1.6}
+
+.comp-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+.comp-table th{background:var(--blue);color:#fff;padding:10px 14px;font-weight:800;text-align:left}
+.comp-table th:first-child{border-radius:var(--radius-sm) 0 0 0}
+.comp-table th:last-child{border-radius:0 var(--radius-sm) 0 0}
+.comp-table td{padding:10px 14px;border-bottom:1.5px solid var(--border);color:var(--text)}
+.comp-table tr:nth-child(even) td{background:var(--blue-xlight)}
+.comp-table .fu-cell{color:var(--fuchsia-dark);font-weight:700}
+.comp-table .bl-cell{color:var(--blue-dark);font-weight:700}
+
+.tag-chip{display:inline-block;background:var(--blue-light);color:var(--blue-dark);font-size:11px;font-weight:800;padding:3px 10px;border-radius:100px;margin:2px}
+.tag-chip-fu{background:var(--fuchsia-light);color:var(--fuchsia-dark)}
+
+.bnav{display:flex;gap:12px;justify-content:space-between;margin-top:28px;padding-top:20px;border-top:2px solid var(--border)}
+.bprev{background:var(--surface);border:2px solid var(--border);color:var(--text2);border-radius:var(--radius-sm);padding:13px 22px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .2s}
+.bprev:hover{border-color:var(--blue);color:var(--blue-dark)}
+.bnext{background:var(--blue);border:2px solid var(--blue);color:#fff;border-radius:var(--radius-sm);padding:13px 26px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .2s;display:flex;align-items:center;gap:8px}
+.bnext:hover{background:var(--blue-dark);border-color:var(--blue-dark);transform:translateY(-1px)}
+.bnext-fu{background:var(--fuchsia);border-color:var(--fuchsia)}
+.bnext-fu:hover{background:var(--fuchsia-dark);border-color:var(--fuchsia-dark)}
+
+.dark-card{background:#050520;border:1.5px solid rgba(0,102,255,0.3);border-radius:var(--radius);padding:26px;color:#fff;margin-bottom:20px}
+.dark-card.fu-card{border-color:rgba(232,0,168,0.3)}
+.dark-card .dbadge{font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;padding:5px 13px;border-radius:100px;display:inline-block;margin-bottom:14px;background:var(--fuchsia);color:#fff}
+.dark-card .dbadge-bl{background:var(--blue);color:#fff}
+.dark-card h3{font-size:19px;font-weight:900;margin-bottom:8px;color:#fff}
+.dark-card p{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.6;margin-bottom:14px}
+.dark-inner{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-sm);padding:18px}
+
+@media(max-width:520px){.hero{padding:26px 16px 22px}.sec{padding:16px}.vocab-grid{grid-template-columns:repeat(2,1fr)}.comp-table{font-size:12px}}
+</style>
+
+<div class="hero">
+  <div class="hero-circle1"></div>
+  <div class="hero-circle2"></div>
+  <div class="hero-badge">🎓 Clase de inglés — Nivel principiante</div>
+  <h1>Comparativos <span class="bl">&</span><br><span class="fu">Superlativos</span> 🏆</h1>
+  <p class="hero-sub">Aprende a comparar cosas y personas en inglés americano. ¡Más fácil de lo que crees!</p>
+  <div class="hero-meta">
+    <div class="mpill">⏱ 40 minutos</div>
+    <div class="mpill">🎧 Listening · 📖 Reading · ✏️ Writing</div>
+    <div class="mpill">🇺🇸 Inglés americano</div>
+  </div>
+</div>
+
+<div class="prog-bar">
+  <span class="prog-lbl">Progreso</span>
+  <div class="prog-track"><div class="prog-fill" id="pf"></div></div>
+  <span class="prog-pct" id="pp">0%</span>
+</div>
+
+<nav class="nav">
+  <button class="nb active" onclick="goTo(0)"><span class="nn">1</span>Intro</button>
+  <button class="nb" onclick="goTo(1)"><span class="nn">2</span>Gramática</button>
+  <button class="nb" onclick="goTo(2)"><span class="nn">3</span>Vocabulario</button>
+  <button class="nb" onclick="goTo(3)"><span class="nn">4</span>Listening</button>
+  <button class="nb" onclick="goTo(4)"><span class="nn">5</span>Reading</button>
+  <button class="nb" onclick="goTo(5)"><span class="nn">6</span>Writing</button>
+  <button class="nb" onclick="goTo(6)"><span class="nn">7</span>Repaso</button>
+  <button class="nb" onclick="goTo(7)"><span class="nn">🏠</span>Tarea</button>
+</nav>
+
+<!-- ══════════════════════ SEC 0: INTRO -->
+<section class="sec active" id="s0">
+  <div class="stag stag-blue">🌟 Bienvenida</div>
+  <h2 class="stitle">¿Qué vamos a aprender hoy?</h2>
+  <p class="ssub">Hoy aprenderás a <strong>comparar</strong> personas, cosas y lugares usando los <strong>Comparativos</strong> y <strong>Superlativos</strong> en inglés. ¡Son herramientas superútiles del día a día!</p>
+
+  <div class="card card-bl">
+    <div class="stag stag-blue" style="margin-bottom:12px">🎯 Objetivos de la clase</div>
+    <div style="display:flex;flex-direction:column;gap:13px">
+      <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px">1️⃣</span><div>Entender la diferencia entre <strong>comparativo</strong> (más que) y <strong>superlativo</strong> (el más de todos)</div></div>
+      <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px">2️⃣</span><div><strong>Escuchar</strong> conversaciones reales en inglés americano (Listening)</div></div>
+      <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px">3️⃣</span><div><strong>Leer</strong> un texto usando comparativos y superlativos (Reading)</div></div>
+      <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px">4️⃣</span><div><strong>Escribir</strong> tus propias oraciones comparando cosas (Writing)</div></div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ico">💡</div>
+    <div>
+      <h4>¿Para qué sirven?</h4>
+      <p><strong>Comparativo:</strong> para comparar dos cosas → "This phone is <em>bigger than</em> that one." (Este teléfono es más grande que ese.)<br><strong>Superlativo:</strong> para decir que algo es el máximo → "This is <em>the biggest</em> phone!" (¡Este es el teléfono más grande de todos!)</p>
+    </div>
+  </div>
+
+  <div class="card" style="background:linear-gradient(135deg,var(--blue-xlight),var(--fuchsia-xlight));border:2px solid var(--border)">
+    <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:14px">🗣️ Escucha estos ejemplos básicos. Haz clic en ▶ para oír la pronunciación americana:</div>
+    <div class="gram-box" style="padding:16px 18px">
+      <div class="eg-row"><div style="flex:1"><div class="eng">A cat is <span style="color:#FF99DD">faster than</span> a turtle.</div><div class="spa">Un gato es más rápido que una tortuga.</div></div><button class="pbt pbt-fu" onclick="speak('A cat is faster than a turtle.')">▶</button></div>
+      <div class="eg-row"><div style="flex:1"><div class="eng">A cheetah is <span style="color:#FF99DD">the fastest</span> animal.</div><div class="spa">El guepardo es el animal más rápido.</div></div><button class="pbt pbt-fu" onclick="speak('A cheetah is the fastest animal.')">▶</button></div>
+      <div class="eg-row"><div style="flex:1"><div class="eng">This book is <span style="color:#88BBFF">more interesting than</span> that one.</div><div class="spa">Este libro es más interesante que ese.</div></div><button class="pbt" onclick="speak('This book is more interesting than that one.')">▶</button></div>
+      <div class="eg-row"><div style="flex:1"><div class="eng">This is <span style="color:#88BBFF">the most interesting</span> book I've read.</div><div class="spa">Este es el libro más interesante que he leído.</div></div><button class="pbt" onclick="speak('This is the most interesting book I have read.')">▶</button></div>
+    </div>
+  </div>
+
+  <div class="bnav"><div></div><button class="bnext" onclick="goTo(1)">Siguiente: Gramática →</button></div>
+</section>
+
+<!-- ══════════════════════ SEC 1: GRAMÁTICA -->
+<section class="sec" id="s1">
+  <div class="stag stag-blue">📐 Gramática</div>
+  <h2 class="stitle">¿Cómo se forman?</h2>
+  <p class="ssub">Hay reglas distintas según la longitud del adjetivo. ¡Mira la tabla y los ejemplos!</p>
+
+  <div class="gram-box">
+    <h3>📏 Regla 1 — Adjetivos cortos (1 sílaba)</h3>
+    <div class="formula"><span class="bl">Comparativo:</span> adjetivo + <span class="fu">-er + than</span></div>
+    <div class="formula"><span class="bl">Superlativo:</span> <span class="gn">the</span> + adjetivo + <span class="fu">-est</span></div>
+    <div style="margin-top:14px">
+      <div class="eg-row"><div style="flex:1"><div class="eng">tall → <span style="color:#FF99DD">taller than</span> / <span style="color:#88EE88">the tallest</span></div><div class="spa">alto → más alto que / el más alto</div></div><button class="pbt" onclick="speak('tall, taller than, the tallest')">▶</button></div>
+      <div class="eg-row"><div style="flex:1"><div class="eng">big → <span style="color:#FF99DD">bigger than</span> / <span style="color:#88EE88">the biggest</span></div><div class="spa">grande → más grande que / el más grande</div></div><button class="pbt" onclick="speak('big, bigger than, the biggest')">▶</button></div>
+      <div class="eg-row"><div style="flex:1"><div class="eng">hot → <span style="color:#FF99DD">hotter than</span> / <span style="color:#88EE88">the hottest</span></div><div class="spa">caliente → más caliente que / el más caliente</div></div><button class="pbt" onclick="speak('hot, hotter than, the hottest')">▶</button></div>
+    </div>
+  </div>
+
+  <div class="tip" style="margin-top:4px">
+    <div class="tip-ico">⚠️</div>
+    <div>
+      <h4>¡Ojo! Dobla la consonante final</h4>
+      <p>Si el adjetivo corto termina en consonante-vocal-consonante (big, hot, thin), ¡se duplica la última letra! big → bigg<strong>er</strong>, hot → hott<strong>er</strong>.</p>
+    </div>
+  </div>
+
+  <div class="gram-box" style="margin-top:8px">
+    <h3>📏 Regla 2 — Adjetivos de 2 sílabas terminados en -y</h3>
+    <div class="formula"><span class="bl">Comparativo:</span> cambia -y por <span class="fu">-ier + than</span></div>
+    <div class="formula"><span class="bl">Superlativo:</span> <span class="gn">the</span> + cambia -y por <span class="fu">-iest</span></div>
+    <div style="margin-top:14px">
+      <div class="eg-row"><div style="flex:1"><div class="eng">happy → <span style="color:#FF99DD">happier than</span> / <span style="color:#88EE88">the happiest</span></div><div class="spa">feliz → más feliz que / el más feliz</div></div><button class="pbt" onclick="speak('happy, happier than, the happiest')">▶</button></div>
+      <div class="eg-row"><div style="flex:1"><div class="eng">easy → <span style="color:#FF99DD">easier than</span> / <span style="color:#88EE88">the easiest</span></div><div class="spa">fácil → más fácil que / el más fácil</div></div><button class="pbt" onclick="speak('easy, easier than, the easiest')">▶</button></div>
+    </div>
+  </div>
+
+  <div class="gram-box" style="margin-top:8px">
+    <h3>📏 Regla 3 — Adjetivos largos (2+ sílabas)</h3>
+    <div class="formula"><span class="bl">Comparativo:</span> <span class="fu">more</span> + adjetivo + <span class="fu">than</span></div>
+    <div class="formula"><span class="bl">Superlativo:</span> <span class="gn">the most</span> + adjetivo</div>
+    <div style="margin-top:14px">
+      <div class="eg-row"><div style="flex:1"><div class="eng">beautiful → <span style="color:#FF99DD">more beautiful than</span> / <span style="color:#88EE88">the most beautiful</span></div><div class="spa">hermoso → más hermoso que / el más hermoso</div></div><button class="pbt" onclick="speak('beautiful, more beautiful than, the most beautiful')">▶</button></div>
+      <div class="eg-row"><div style="flex:1"><div class="eng">expensive → <span style="color:#FF99DD">more expensive than</span> / <span style="color:#88EE88">the most expensive</span></div><div class="spa">caro → más caro que / el más caro</div></div><button class="pbt" onclick="speak('expensive, more expensive than, the most expensive')">▶</button></div>
+    </div>
+  </div>
+
+  <div class="gram-box" style="margin-top:8px;border-color:rgba(232,0,168,0.4)">
+    <h3 style="color:#FF77CC">⚡ Irregulares — ¡Hay que memorizarlos!</h3>
+    <div style="overflow-x:auto">
+      <table class="comp-table" style="margin-top:4px">
+        <tr><th>Adjetivo base</th><th>Comparativo</th><th>Superlativo</th><th>Español</th></tr>
+        <tr><td>good</td><td class="bl-cell">better than</td><td class="fu-cell">the best</td><td>bueno / mejor / el mejor</td></tr>
+        <tr><td>bad</td><td class="bl-cell">worse than</td><td class="fu-cell">the worst</td><td>malo / peor / el peor</td></tr>
+        <tr><td>far</td><td class="bl-cell">farther than</td><td class="fu-cell">the farthest</td><td>lejos / más lejos / el más lejos</td></tr>
+      </table>
+    </div>
+    <div style="margin-top:12px">
+      <div class="eg-row"><div style="flex:1"><div class="eng">This coffee is <span style="color:#FF99DD">better than</span> that one.</div><div class="spa">Este café es mejor que ese.</div></div><button class="pbt pbt-fu" onclick="speak('This coffee is better than that one.')">▶</button></div>
+      <div class="eg-row"><div style="flex:1"><div class="eng">That was <span style="color:#88EE88">the worst</span> movie I've seen!</div><div class="spa">¡Esa fue la peor película que he visto!</div></div><button class="pbt pbt-fu" onclick="speak('That was the worst movie I have seen!')">▶</button></div>
+    </div>
+  </div>
+
+  <div class="bnav"><button class="bprev" onclick="goTo(0)">← Anterior</button><button class="bnext" onclick="goTo(2)">Siguiente: Vocabulario →</button></div>
+</section>
+
+<!-- ══════════════════════ SEC 2: VOCABULARIO -->
+<section class="sec" id="s2">
+  <div class="stag stag-fuchsia">📚 Vocabulario</div>
+  <h2 class="stitle">Adjetivos esenciales para comparar</h2>
+  <p class="ssub"><strong>Haz clic en cada tarjeta</strong> para ver su traducción al español. Presiona ▶ para escuchar la pronunciación americana.</p>
+
+  <div class="vocab-grid">
+    <div class="vc" id="v1" onclick="fc('v1')"><button class="pm" onclick="event.stopPropagation();speak('tall')">▶</button><span class="wrd">Tall</span><span class="ph">/tɔːl/</span><span class="tr">Alto/a</span></div>
+    <div class="vc" id="v2" onclick="fc('v2')"><button class="pm" onclick="event.stopPropagation();speak('short')">▶</button><span class="wrd">Short</span><span class="ph">/ʃɔːrt/</span><span class="tr">Bajo/a / Corto</span></div>
+    <div class="vc" id="v3" onclick="fc('v3')"><button class="pm" onclick="event.stopPropagation();speak('fast')">▶</button><span class="wrd">Fast</span><span class="ph">/fæst/</span><span class="tr">Rápido/a</span></div>
+    <div class="vc" id="v4" onclick="fc('v4')"><button class="pm" onclick="event.stopPropagation();speak('slow')">▶</button><span class="wrd">Slow</span><span class="ph">/sloʊ/</span><span class="tr">Lento/a</span></div>
+    <div class="vc" id="v5" onclick="fc('v5')"><button class="pm" onclick="event.stopPropagation();speak('expensive')">▶</button><span class="wrd">Expensive</span><span class="ph">/ɪkˈspɛnsɪv/</span><span class="tr">Caro/a</span></div>
+    <div class="vc" id="v6" onclick="fc('v6')"><button class="pm" onclick="event.stopPropagation();speak('cheap')">▶</button><span class="wrd">Cheap</span><span class="ph">/tʃiːp/</span><span class="tr">Barato/a</span></div>
+    <div class="vc" id="v7" onclick="fc('v7')"><button class="pm" onclick="event.stopPropagation();speak('beautiful')">▶</button><span class="wrd">Beautiful</span><span class="ph">/ˈbjuːtɪfəl/</span><span class="tr">Hermoso/a</span></div>
+    <div class="vc" id="v8" onclick="fc('v8')"><button class="pm" onclick="event.stopPropagation();speak('smart')">▶</button><span class="wrd">Smart</span><span class="ph">/smɑːrt/</span><span class="tr">Inteligente</span></div>
+    <div class="vc" id="v9" onclick="fc('v9')"><button class="pm" onclick="event.stopPropagation();speak('heavy')">▶</button><span class="wrd">Heavy</span><span class="ph">/ˈhɛvi/</span><span class="tr">Pesado/a</span></div>
+    <div class="vc" id="v10" onclick="fc('v10')"><button class="pm" onclick="event.stopPropagation();speak('light')">▶</button><span class="wrd">Light</span><span class="ph">/laɪt/</span><span class="tr">Liviano/a / Luz</span></div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ico">🎯</div>
+    <div>
+      <h4>Practica en oraciones completas</h4>
+      <p>La mejor forma de memorizar estos adjetivos es usándolos en oraciones. ¡Escucha y repite en voz alta!</p>
+    </div>
+  </div>
+
+  <div style="margin-top:14px">
+    <div class="stag stag-blue">🔊 Escucha oraciones de ejemplo</div>
+    <div class="gram-box" style="padding:16px 18px">
+      <div class="eg-row"><div style="flex:1"><div class="eng">My sister is <span style="color:#FF99DD">taller than</span> me, but I'm <span style="color:#88EE88">the smartest</span> in the family!</div><div class="spa">Mi hermana es más alta que yo, ¡pero yo soy el/la más inteligente de la familia!</div></div><button class="pbt" onclick="speak('My sister is taller than me, but I am the smartest in the family!')">▶</button></div>
+      <div class="eg-row"><div style="flex:1"><div class="eng">That car is <span style="color:#FF99DD">more expensive than</span> this one, but this is <span style="color:#88EE88">the fastest</span>.</div><div class="spa">Ese auto es más caro que este, pero este es el más rápido.</div></div><button class="pbt" onclick="speak('That car is more expensive than this one, but this is the fastest.')">▶</button></div>
+      <div class="eg-row"><div style="flex:1"><div class="eng">Gold is <span style="color:#FF99DD">heavier than</span> silver. It's also <span style="color:#FF99DD">more expensive than</span> silver.</div><div class="spa">El oro es más pesado que la plata. También es más caro que la plata.</div></div><button class="pbt pbt-fu" onclick="speak('Gold is heavier than silver. It is also more expensive than silver.')">▶</button></div>
+    </div>
+  </div>
+
+  <div class="bnav"><button class="bprev" onclick="goTo(1)">← Anterior</button><button class="bnext" onclick="goTo(3)">Siguiente: Listening →</button></div>
+</section>
+
+<!-- ══════════════════════ SEC 3: LISTENING -->
+<section class="sec" id="s3">
+  <div class="stag stag-fuchsia">🎧 Listening</div>
+  <h2 class="stitle">¡A escuchar!</h2>
+  <p class="ssub">Escucharás una conversación entre dos amigos americanos que están <strong>comparando teléfonos</strong>. Escúchala al menos <strong>2 veces</strong> antes de responder.</p>
+
+  <div class="tip">
+    <div class="tip-ico">👂</div>
+    <div>
+      <h4>Consejo antes de escuchar</h4>
+      <p>No te preocupes si no entiendes todo. Presta atención a las palabras de comparación: <em>better, bigger, the best, cheaper, more expensive</em>. ¡Son las clave!</p>
+    </div>
+  </div>
+
+  <div class="audio-player fu-player" onclick="playAudio('lb','lw', listenText)">
+    <div class="abtn" id="lb">▶</div>
+    <div class="ainfo">
+      <div class="atitle">🎙️ Conversación: "Choosing a Phone" (Eligiendo un teléfono)</div>
+      <div class="asub">Conversación en inglés americano · ~40 segundos</div>
+    </div>
+    <div class="awave fu paused" id="lw"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="card card-bl" style="margin-top:4px">
+    <div style="font-size:12px;font-weight:800;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px">📜 Transcripción (léela después de escuchar)</div>
+    <div style="font-size:15px;line-height:2;color:var(--text)">
+      <strong style="color:var(--blue-dark)">Alex:</strong> <em>"Hey, I'm thinking about buying a new phone. Which one is better, the X20 or the Z5?"</em><br>
+      <strong style="color:var(--fuchsia-dark)">Sam:</strong> <em>"The Z5 is definitely better than the X20. It has a bigger screen and a faster camera."</em><br>
+      <strong style="color:var(--blue-dark)">Alex:</strong> <em>"But is the Z5 more expensive than the X20?"</em><br>
+      <strong style="color:var(--fuchsia-dark)">Sam:</strong> <em>"Yes, it's more expensive. But honestly, it's the best phone on the market right now."</em><br>
+      <strong style="color:var(--blue-dark)">Alex:</strong> <em>"What about the Y3? Some people say it's the cheapest option."</em><br>
+      <strong style="color:var(--fuchsia-dark)">Sam:</strong> <em>"True, but it's also the slowest of the three. You get what you pay for!"</em>
+    </div>
+  </div>
+
+  <div style="margin-top:22px">
+    <div class="stag stag-fuchsia">❓ Preguntas de comprensión</div>
+
+    <div class="qblock">
+      <div class="qnum">Pregunta 1 de 4</div>
+      <div class="qtext">Según Sam, ¿cuál teléfono es mejor, el X20 o el Z5?</div>
+      <div class="opts">
+        <button class="opt" onclick="co(this,'A','B','lq1')"><span class="ol">A</span>El X20 es mejor</button>
+        <button class="opt" onclick="co(this,'B','B','lq1')"><span class="ol">B</span>El Z5 es mejor</button>
+        <button class="opt" onclick="co(this,'C','B','lq1')"><span class="ol">C</span>Los dos son iguales</button>
+        <button class="opt" onclick="co(this,'D','B','lq1')"><span class="ol">D</span>El Y3 es mejor</button>
+      </div>
+      <div class="fb" id="fb-lq1"></div>
+    </div>
+
+    <div class="qblock">
+      <div class="qnum">Pregunta 2 de 4</div>
+      <div class="qtext">¿Cuál es la desventaja del teléfono Y3?</div>
+      <div class="opts">
+        <button class="opt" onclick="co(this,'A','C','lq2')"><span class="ol">A</span>Es el más caro</button>
+        <button class="opt" onclick="co(this,'B','C','lq2')"><span class="ol">B</span>Es el más pesado</button>
+        <button class="opt" onclick="co(this,'C','C','lq2')"><span class="ol">C</span>Es el más lento</button>
+        <button class="opt" onclick="co(this,'D','C','lq2')"><span class="ol">D</span>Tiene la pantalla más pequeña</button>
+      </div>
+      <div class="fb" id="fb-lq2"></div>
+    </div>
+
+    <div class="qblock">
+      <div class="qnum">Pregunta 3 de 4</div>
+      <div class="qtext">¿Cuál teléfono describe Sam como "the best phone on the market"?</div>
+      <div class="opts">
+        <button class="opt" onclick="co(this,'A','C','lq3')"><span class="ol">A</span>El X20</button>
+        <button class="opt" onclick="co(this,'B','C','lq3')"><span class="ol">B</span>El Y3</button>
+        <button class="opt" onclick="co(this,'C','C','lq3')"><span class="ol">C</span>El Z5</button>
+        <button class="opt" onclick="co(this,'D','C','lq3')"><span class="ol">D</span>No menciona ninguno</button>
+      </div>
+      <div class="fb" id="fb-lq3"></div>
+    </div>
+
+    <div class="qblock">
+      <div class="qnum">Pregunta 4 de 4</div>
+      <div class="qtext">¿Cuál es la ventaja del Z5 sobre el X20 según Sam? (Selecciona la que SÍ se menciona)</div>
+      <div class="opts">
+        <button class="opt" onclick="co(this,'A','A','lq4')"><span class="ol">A</span>Tiene una pantalla más grande y una cámara más rápida</button>
+        <button class="opt" onclick="co(this,'B','A','lq4')"><span class="ol">B</span>Es más liviano y más barato</button>
+        <button class="opt" onclick="co(this,'C','A','lq4')"><span class="ol">C</span>Tiene mejor batería</button>
+        <button class="opt" onclick="co(this,'D','A','lq4')"><span class="ol">D</span>Es más pequeño</button>
+      </div>
+      <div class="fb" id="fb-lq4"></div>
+    </div>
+  </div>
+
+  <div class="bnav"><button class="bprev" onclick="goTo(2)">← Anterior</button><button class="bnext" onclick="goTo(4)">Siguiente: Reading →</button></div>
+</section>
+
+<!-- ══════════════════════ SEC 4: READING -->
+<section class="sec" id="s4">
+  <div class="stag stag-blue">📖 Reading</div>
+  <h2 class="stitle">¡A leer!</h2>
+  <p class="ssub">Lee este texto sobre dos ciudades. Las palabras en <span class="hl" style="font-size:14px">azul</span> son comparativos y las palabras en <span class="hl hl-fu" style="font-size:14px">fucsia</span> son superlativos. <strong>Pasa el cursor sobre ellas</strong> para ver la traducción.</p>
+
+  <div class="audio-player" onclick="playAudio('rb','rw', readText)">
+    <div class="abtn" id="rb">▶</div>
+    <div class="ainfo">
+      <div class="atitle">🔊 Escuchar el texto en voz alta</div>
+      <div class="asub">Inglés americano · lectura completa</div>
+    </div>
+    <div class="awave paused" id="rw"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="reading-text">
+    <div style="font-size:12px;font-weight:800;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:13px">📝 New York vs. Los Angeles · Nueva York vs. Los Ángeles</div>
+    <p style="margin-bottom:12px">New York and Los Angeles are two of <span class="tooltip hl hl-fu" data-tip="las más famosas / superlativo">the most famous</span> cities in the United States. Many people compare them all the time.</p>
+    <p style="margin-bottom:12px">New York is <span class="tooltip hl" data-tip="más vieja que / comparativo">older than</span> Los Angeles. Its buildings are <span class="tooltip hl" data-tip="más altos que / comparativo">taller than</span> those in LA. New York is also <span class="tooltip hl" data-tip="más fría que / comparativo">colder than</span> Los Angeles in winter.</p>
+    <p style="margin-bottom:12px">Los Angeles, on the other hand, has <span class="tooltip hl" data-tip="mejor clima que / comparativo irregular">better weather than</span> New York. The summers in LA are <span class="tooltip hl" data-tip="más calurosos que / comparativo">hotter than</span> in New York, but also <span class="tooltip hl" data-tip="más secos que / comparativo">drier than</span> in New York.</p>
+    <p style="margin-bottom:12px">Both cities are very busy, but New York is <span class="tooltip hl" data-tip="más concurrida que / comparativo">more crowded than</span> Los Angeles. However, Los Angeles has <span class="tooltip hl hl-fu" data-tip="el peor tráfico / superlativo irregular">the worst traffic</span> in the country!</p>
+    <p>For many people, New York is <span class="tooltip hl hl-fu" data-tip="la ciudad más emocionante / superlativo">the most exciting</span> city in the world. But others say Los Angeles is <span class="tooltip hl hl-fu" data-tip="el lugar más soleado / superlativo">the sunniest</span> and <span class="tooltip hl hl-fu" data-tip="el más relajado / superlativo">the most relaxed</span> place to live. 🌆🌴</p>
+  </div>
+
+  <div style="margin-top:22px">
+    <div class="stag stag-blue">❓ Preguntas de comprensión</div>
+
+    <div class="qblock">
+      <div class="qnum">Pregunta 1 de 3</div>
+      <div class="qtext">¿Cuál ciudad es más antigua (older), Nueva York o Los Ángeles?</div>
+      <div class="opts">
+        <button class="opt" onclick="co(this,'A','A','rq1')"><span class="ol">A</span>Nueva York</button>
+        <button class="opt" onclick="co(this,'B','A','rq1')"><span class="ol">B</span>Los Ángeles</button>
+        <button class="opt" onclick="co(this,'C','A','rq1')"><span class="ol">C</span>Las dos tienen la misma edad</button>
+        <button class="opt" onclick="co(this,'D','A','rq1')"><span class="ol">D</span>El texto no lo dice</button>
+      </div>
+      <div class="fb" id="fb-rq1"></div>
+    </div>
+
+    <div class="qblock">
+      <div class="qnum">Pregunta 2 de 3</div>
+      <div class="qtext">¿Qué tiene Los Ángeles que es "the worst" de todo el país?</div>
+      <div class="opts">
+        <button class="opt" onclick="co(this,'A','B','rq2')"><span class="ol">A</span>El clima</button>
+        <button class="opt" onclick="co(this,'B','B','rq2')"><span class="ol">B</span>El tráfico</button>
+        <button class="opt" onclick="co(this,'C','B','rq2')"><span class="ol">C</span>Los edificios</button>
+        <button class="opt" onclick="co(this,'D','B','rq2')"><span class="ol">D</span>Los inviernos</button>
+      </div>
+      <div class="fb" id="fb-rq2"></div>
+    </div>
+
+    <div class="qblock">
+      <div class="qnum">Pregunta 3 de 3</div>
+      <div class="qtext">¿Cuál ciudad es más concurrida (more crowded)?</div>
+      <div class="opts">
+        <button class="opt" onclick="co(this,'A','A','rq3')"><span class="ol">A</span>Nueva York</button>
+        <button class="opt" onclick="co(this,'B','A','rq3')"><span class="ol">B</span>Los Ángeles</button>
+        <button class="opt" onclick="co(this,'C','A','rq3')"><span class="ol">C</span>Las dos son igual de concurridas</button>
+        <button class="opt" onclick="co(this,'D','A','rq3')"><span class="ol">D</span>Ninguna de las dos</button>
+      </div>
+      <div class="fb" id="fb-rq3"></div>
+    </div>
+  </div>
+
+  <div class="bnav"><button class="bprev" onclick="goTo(3)">← Anterior</button><button class="bnext" onclick="goTo(5)">Siguiente: Writing →</button></div>
+</section>
+
+<!-- ══════════════════════ SEC 5: WRITING -->
+<section class="sec" id="s5">
+  <div class="stag stag-purple">✏️ Writing</div>
+  <h2 class="stitle">¡A escribir!</h2>
+  <p class="ssub">Tres tipos de ejercicios de escritura. ¡Tómate tu tiempo, piensa en las reglas y escucha los audios para verificar!</p>
+
+  <div class="card card-bl">
+    <div class="stag stag-blue" style="margin-bottom:13px">Ejercicio 1 — Escribe el comparativo o superlativo</div>
+    <div style="font-size:14px;color:var(--text2);margin-bottom:15px;line-height:1.6">Escribe la forma correcta del adjetivo entre paréntesis (comparativo o superlativo según el contexto).</div>
+
+    <div style="margin-bottom:16px">
+      <div class="wprompt">1. Mount Everest is _______ (tall) mountain in the world. (superlativo)</div>
+      <input type="text" class="warea" style="height:46px" id="wr1" placeholder="Escribe aquí...">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center">
+        <button class="chkbtn chkbtn-bl" onclick="cf('wr1',['the tallest'],1)">Verificar ✓</button>
+        <button class="pbt" style="background:var(--blue-light);border-color:var(--blue);color:var(--blue-dark)" onclick="speak('Mount Everest is the tallest mountain in the world.')">▶ Audio</button>
+      </div>
+      <div class="fb" id="fb-wr1"></div>
+    </div>
+
+    <div style="margin-bottom:16px">
+      <div class="wprompt">2. My dog is _______ (fast) than your dog. (comparativo)</div>
+      <input type="text" class="warea" style="height:46px" id="wr2" placeholder="Escribe aquí...">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center">
+        <button class="chkbtn chkbtn-bl" onclick="cf('wr2',['faster'],2)">Verificar ✓</button>
+        <button class="pbt" style="background:var(--blue-light);border-color:var(--blue);color:var(--blue-dark)" onclick="speak('My dog is faster than your dog.')">▶ Audio</button>
+      </div>
+      <div class="fb" id="fb-wr2"></div>
+    </div>
+
+    <div>
+      <div class="wprompt">3. This restaurant is _______ (good) than the one near my house. (comparativo irregular)</div>
+      <input type="text" class="warea" style="height:46px" id="wr3" placeholder="Escribe aquí...">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center">
+        <button class="chkbtn chkbtn-bl" onclick="cf('wr3',['better'],3)">Verificar ✓</button>
+        <button class="pbt" style="background:var(--blue-light);border-color:var(--blue);color:var(--blue-dark)" onclick="speak('This restaurant is better than the one near my house.')">▶ Audio</button>
+      </div>
+      <div class="fb" id="fb-wr3"></div>
+    </div>
+  </div>
+
+  <div class="card card-fu" style="margin-top:6px">
+    <div class="stag stag-fuchsia" style="margin-bottom:13px">Ejercicio 2 — Ordena las palabras</div>
+    <div style="font-size:14px;color:var(--text2);margin-bottom:15px;line-height:1.6">Ordena las palabras para formar oraciones correctas de comparación. Escucha el audio para verificar.</div>
+
+    <div style="margin-bottom:16px">
+      <div class="wprompt">4. Palabras: <span class="tag-chip">the</span><span class="tag-chip">pizza</span><span class="tag-chip">most</span><span class="tag-chip">is</span><span class="tag-chip">delicious</span><span class="tag-chip">this</span></div>
+      <input type="text" class="warea" style="height:46px" id="wr4" placeholder="Escribe la oración ordenada...">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center">
+        <button class="chkbtn chkbtn-fu" onclick="cf('wr4',['this pizza is the most delicious.','this pizza is the most delicious'],4)">Verificar ✓</button>
+        <button class="pbt pbt-fu" onclick="speak('This pizza is the most delicious.')">▶ Audio</button>
+      </div>
+      <div class="fb" id="fb-wr4"></div>
+    </div>
+
+    <div>
+      <div class="wprompt">5. Palabras: <span class="tag-chip">is</span><span class="tag-chip">heavier</span><span class="tag-chip">than</span><span class="tag-chip">iron</span><span class="tag-chip">gold</span></div>
+      <input type="text" class="warea" style="height:46px" id="wr5" placeholder="Escribe la oración ordenada...">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center">
+        <button class="chkbtn chkbtn-fu" onclick="cf('wr5',['gold is heavier than iron.','gold is heavier than iron'],5)">Verificar ✓</button>
+        <button class="pbt pbt-fu" onclick="speak('Gold is heavier than iron.')">▶ Audio</button>
+      </div>
+      <div class="fb" id="fb-wr5"></div>
+    </div>
+  </div>
+
+  <div class="card" style="border-left:5px solid #7733EE;border-radius:var(--radius-sm);margin-top:6px">
+    <div class="stag stag-purple" style="margin-bottom:13px">Ejercicio 3 — Escritura libre</div>
+    <div style="font-size:14px;color:var(--text2);margin-bottom:15px;line-height:1.6">Escribe <strong>3 oraciones propias</strong> comparando cosas de tu vida real. Usa comparativos y/o superlativos. ¡Sé creativo/a!</div>
+    <textarea class="warea" id="fw" rows="5" placeholder="Ejemplo: My city is more beautiful than the capital.&#10;My brother is the smartest person I know.&#10;This class is easier than I thought!"></textarea>
+    <div style="text-align:right;font-size:11px;color:var(--text3);margin-top:4px" id="cc">0 caracteres</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button class="chkbtn chkbtn-pu" onclick="checkFW()">Revisar escritura ✓</button>
+      <button class="pbt pbt-fu" onclick="speak(document.getElementById('fw').value||'Please write your sentences first.')">▶ Escuchar mi texto</button>
+    </div>
+    <div class="fb" id="fb-fw"></div>
+  </div>
+
+  <div class="bnav"><button class="bprev" onclick="goTo(4)">← Anterior</button><button class="bnext" onclick="goTo(6)">Siguiente: Repaso Final →</button></div>
+</section>
+
+<!-- ══════════════════════ SEC 6: REPASO -->
+<section class="sec" id="s6">
+  <div class="stag stag-blue">🏁 Repaso Final</div>
+  <h2 class="stitle">¡Comprueba lo que aprendiste!</h2>
+  <p class="ssub">Un mini-test de 5 preguntas. ¡Tú puedes!</p>
+
+  <div class="qblock">
+    <div class="qnum">Repaso 1 de 5</div>
+    <div class="qtext">¿Cómo se forma el comparativo de "cheap" (barato)?</div>
+    <div class="opts">
+      <button class="opt" onclick="co(this,'A','B','rv1')"><span class="ol">A</span>more cheap than</button>
+      <button class="opt" onclick="co(this,'B','B','rv1')"><span class="ol">B</span>cheaper than</button>
+      <button class="opt" onclick="co(this,'C','B','rv1')"><span class="ol">C</span>cheapest than</button>
+      <button class="opt" onclick="co(this,'D','B','rv1')"><span class="ol">D</span>the cheaper</button>
+    </div>
+    <div class="fb" id="fb-rv1"></div>
+  </div>
+
+  <div class="qblock">
+    <div class="qnum">Repaso 2 de 5</div>
+    <div class="qtext">¿Cuál es el superlativo correcto de "beautiful"?</div>
+    <div class="opts">
+      <button class="opt" onclick="co(this,'A','D','rv2')"><span class="ol">A</span>beautifulest</button>
+      <button class="opt" onclick="co(this,'B','D','rv2')"><span class="ol">B</span>more beautiful</button>
+      <button class="opt" onclick="co(this,'C','D','rv2')"><span class="ol">C</span>the beautifullest</button>
+      <button class="opt" onclick="co(this,'D','D','rv2')"><span class="ol">D</span>the most beautiful</button>
+    </div>
+    <div class="fb" id="fb-rv2"></div>
+  </div>
+
+  <div class="qblock">
+    <div class="qnum">Repaso 3 de 5</div>
+    <div class="qtext">¿Cuál oración es correcta en inglés?</div>
+    <div class="opts">
+      <button class="opt" onclick="co(this,'A','C','rv3')"><span class="ol">A</span>She is more tall than her brother.</button>
+      <button class="opt" onclick="co(this,'B','C','rv3')"><span class="ol">B</span>She is tallest than her brother.</button>
+      <button class="opt" onclick="co(this,'C','C','rv3')"><span class="ol">C</span>She is taller than her brother.</button>
+      <button class="opt" onclick="co(this,'D','C','rv3')"><span class="ol">D</span>She is the taller than her brother.</button>
+    </div>
+    <div class="fb" id="fb-rv3"></div>
+  </div>
+
+  <div class="qblock">
+    <div class="qnum">Repaso 4 de 5</div>
+    <div class="qtext">¿Cuál es la forma comparativa de "bad"?</div>
+    <div class="opts">
+      <button class="opt" onclick="co(this,'A','A','rv4')"><span class="ol">A</span>worse than</button>
+      <button class="opt" onclick="co(this,'B','A','rv4')"><span class="ol">B</span>badder than</button>
+      <button class="opt" onclick="co(this,'C','A','rv4')"><span class="ol">C</span>more bad than</button>
+      <button class="opt" onclick="co(this,'D','A','rv4')"><span class="ol">D</span>the worst</button>
+    </div>
+    <div class="fb" id="fb-rv4"></div>
+  </div>
+
+  <div class="qblock">
+    <div class="qnum">Repaso 5 de 5</div>
+    <div class="qtext">Escucha este audio y selecciona lo que escuchas: <button class="pbt" style="display:inline-flex;margin-left:8px;background:var(--blue-light);border-color:var(--blue);color:var(--blue-dark)" onclick="speak('The Pacific Ocean is the largest ocean in the world.')">▶ Escuchar</button></div>
+    <div class="opts" style="margin-top:12px">
+      <button class="opt" onclick="co(this,'A','B','rv5')"><span class="ol">A</span>The Pacific Ocean is the largest lake in the world.</button>
+      <button class="opt" onclick="co(this,'B','B','rv5')"><span class="ol">B</span>The Pacific Ocean is the largest ocean in the world.</button>
+      <button class="opt" onclick="co(this,'C','B','rv5')"><span class="ol">C</span>The Atlantic Ocean is the largest ocean in the world.</button>
+      <button class="opt" onclick="co(this,'D','B','rv5')"><span class="ol">D</span>The Pacific Ocean is larger than the Atlantic Ocean.</button>
+    </div>
+    <div class="fb" id="fb-rv5"></div>
+  </div>
+
+  <div id="congrats" style="display:none;text-align:center;padding:36px 20px;background:linear-gradient(135deg,var(--blue-xlight),var(--fuchsia-xlight));border-radius:var(--radius);margin-top:20px">
+    <div style="font-size:60px;margin-bottom:14px">🏆</div>
+    <div style="font-size:38px;letter-spacing:6px;margin-bottom:12px">⭐⭐⭐</div>
+    <h2 style="font-size:26px;font-weight:900;color:var(--text);margin-bottom:8px">¡Clase completada!</h2>
+    <p style="font-size:15px;color:var(--text2);line-height:1.65;max-width:420px;margin:0 auto">¡Fantástico trabajo! Ya sabes usar comparativos y superlativos en inglés. Ahora haz tu tarea para seguir reforzando lo aprendido. 💪</p>
+  </div>
+
+  <div class="bnav">
+    <button class="bprev" onclick="goTo(5)">← Anterior</button>
+    <button class="bnext bnext-fu" onclick="goHome()">Ver Tarea 🏠 →</button>
+  </div>
+</section>
+
+<!-- ══════════════════════ SEC 7: TAREA -->
+<section class="sec" id="s7">
+  <div style="text-align:center;margin-bottom:28px">
+    <div class="stag stag-fuchsia" style="display:inline-flex">🏠 Tarea para la Casa</div>
+    <h2 class="stitle" style="text-align:center">¡Practica en casa!</h2>
+    <p class="ssub" style="text-align:center">Dedica 20-30 minutos a esta tarea. Todo el material está aquí, ¡sin buscar nada afuera!</p>
+  </div>
+
+  <!-- TAREA LISTENING -->
+  <div class="dark-card">
+    <div class="dbadge">🎧 Tarea 1 — Listening</div>
+    <h3>Nueva conversación para escuchar</h3>
+    <p>Escucha este diálogo entre dos amigos comparando restaurantes. Luego responde las preguntas.</p>
+    <div class="dark-inner">
+      <div class="audio-player fu-player" style="margin:0 0 16px" onclick="playAudio('hwlb','hwlw', hwListenText)">
+        <div class="abtn" id="hwlb">▶</div>
+        <div class="ainfo">
+          <div class="atitle">🎙️ "Choosing a Restaurant" (Eligiendo un restaurante)</div>
+          <div class="asub">Conversación en inglés americano · ~35 segundos</div>
+        </div>
+        <div class="awave fu paused" id="hwlw"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="card" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1);margin-bottom:14px;border-radius:var(--radius-sm)">
+        <div style="font-size:12px;font-weight:800;color:rgba(255,255,255,0.45);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">📜 Transcripción</div>
+        <div style="font-size:14px;line-height:2;color:rgba(255,255,255,0.88)">
+          <strong style="color:#5599FF">Emma:</strong> <em>"I'm so hungry! Which restaurant is better, Mario's or Spice House?"</em><br>
+          <strong style="color:#FF88DD">Leo:</strong> <em>"Spice House is definitely better. The food is more delicious and the service is friendlier."</em><br>
+          <strong style="color:#5599FF">Emma:</strong> <em>"But is it more expensive than Mario's?"</em><br>
+          <strong style="color:#FF88DD">Leo:</strong> <em>"A little, but it's worth it. Mario's is the cheapest place around, but also the noisiest."</em><br>
+          <strong style="color:#5599FF">Emma:</strong> <em>"OK, let's go to Spice House then. Is it far?"</em><br>
+          <strong style="color:#FF88DD">Leo:</strong> <em>"No, it's closer than Mario's. It's the nearest restaurant to the park!"</em>
+        </div>
+      </div>
+
+      <div class="qblock" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1);margin-bottom:10px">
+        <div class="qnum" style="color:#88BBFF">Pregunta 1</div>
+        <div class="qtext" style="color:#fff">¿Cuál restaurante elige Leo como el mejor?</div>
+        <div class="opts">
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'A','B','hwlq1')"><span class="ol" style="background:rgba(0,102,255,0.3);color:#88BBFF">A</span>Mario's</button>
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'B','B','hwlq1')"><span class="ol" style="background:rgba(0,102,255,0.3);color:#88BBFF">B</span>Spice House</button>
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'C','B','hwlq1')"><span class="ol" style="background:rgba(0,102,255,0.3);color:#88BBFF">C</span>Los dos son iguales</button>
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'D','B','hwlq1')"><span class="ol" style="background:rgba(0,102,255,0.3);color:#88BBFF">D</span>Ninguno</button>
+        </div>
+        <div class="fb" id="fb-hwlq1"></div>
+      </div>
+
+      <div class="qblock" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1);margin-bottom:10px">
+        <div class="qnum" style="color:#88BBFF">Pregunta 2</div>
+        <div class="qtext" style="color:#fff">¿Cuál es el restaurante más barato (cheapest)?</div>
+        <div class="opts">
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'A','A','hwlq2')"><span class="ol" style="background:rgba(0,102,255,0.3);color:#88BBFF">A</span>Mario's</button>
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'B','A','hwlq2')"><span class="ol" style="background:rgba(0,102,255,0.3);color:#88BBFF">B</span>Spice House</button>
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'C','A','hwlq2')"><span class="ol" style="background:rgba(0,102,255,0.3);color:#88BBFF">C</span>El restaurante del parque</button>
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'D','A','hwlq2')"><span class="ol" style="background:rgba(0,102,255,0.3);color:#88BBFF">D</span>No se menciona</button>
+        </div>
+        <div class="fb" id="fb-hwlq2"></div>
+      </div>
+
+      <div class="qblock" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1)">
+        <div class="qnum" style="color:#88BBFF">Pregunta 3</div>
+        <div class="qtext" style="color:#fff">¿Cuál restaurante está más cerca del parque?</div>
+        <div class="opts">
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'A','B','hwlq3')"><span class="ol" style="background:rgba(0,102,255,0.3);color:#88BBFF">A</span>Mario's</button>
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'B','B','hwlq3')"><span class="ol" style="background:rgba(0,102,255,0.3);color:#88BBFF">B</span>Spice House</button>
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'C','B','hwlq3')"><span class="ol" style="background:rgba(0,102,255,0.3);color:#88BBFF">C</span>Los dos están igual de lejos</button>
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'D','B','hwlq3')"><span class="ol" style="background:rgba(0,102,255,0.3);color:#88BBFF">D</span>No se menciona</button>
+        </div>
+        <div class="fb" id="fb-hwlq3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAREA READING -->
+  <div class="dark-card fu-card" style="background:#0A0020">
+    <div class="dbadge-bl dbadge">📖 Tarea 2 — Reading</div>
+    <h3>Nuevo texto para leer</h3>
+    <p>Lee este texto sobre animales. Luego responde las preguntas de comprensión.</p>
+    <div class="dark-inner">
+      <div class="audio-player" style="margin:0 0 16px;border-color:rgba(232,0,168,0.35)" onclick="playAudio('hwrb','hwrw', hwReadText)">
+        <div class="abtn" id="hwrb" style="border-color:#FF55CC">▶</div>
+        <div class="ainfo">
+          <div class="atitle">🔊 Escuchar el texto en voz alta</div>
+          <div class="asub">Inglés americano · lectura completa</div>
+        </div>
+        <div class="awave fu paused" id="hwrw"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="reading-text" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1);color:rgba(255,255,255,0.9)">
+        <div style="font-size:12px;font-weight:800;color:rgba(255,255,255,0.45);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px">📝 Amazing Animals · Animales increíbles</div>
+        <p style="margin-bottom:11px">Animals are fascinating. Some are <span class="hl" style="color:#88BBFF;border-bottom-color:#5599FF">bigger than</span> a house, and others are <span class="hl hl-fu" style="color:#FFAAEE;border-bottom-color:#FF55CC">the smallest</span> creatures on Earth.</p>
+        <p style="margin-bottom:11px">The blue whale is <span class="hl" style="color:#88BBFF;border-bottom-color:#5599FF">heavier than</span> any land animal. It is also <span class="hl hl-fu" style="color:#FFAAEE;border-bottom-color:#FF55CC">the loudest</span> animal in the ocean. Its sound is <span class="hl" style="color:#88BBFF;border-bottom-color:#5599FF">more powerful than</span> a jet engine!</p>
+        <p style="margin-bottom:11px">The cheetah is <span class="hl" style="color:#88BBFF;border-bottom-color:#5599FF">faster than</span> all other land animals. It is <span class="hl hl-fu" style="color:#FFAAEE;border-bottom-color:#FF55CC">the fastest</span> runner on land, reaching up to 70 miles per hour.</p>
+        <p>On the other hand, the sloth is <span class="hl" style="color:#88BBFF;border-bottom-color:#5599FF">slower than</span> almost every other mammal. In fact, it is one of <span class="hl hl-fu" style="color:#FFAAEE;border-bottom-color:#FF55CC">the most relaxed</span> animals in the world. 🐋🐆🦥</p>
+      </div>
+
+      <div class="qblock" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1);margin-top:14px;margin-bottom:10px">
+        <div class="qnum" style="color:#FF88DD">Pregunta 1</div>
+        <div class="qtext" style="color:#fff">¿Cuál animal es "the fastest" en tierra?</div>
+        <div class="opts">
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'A','B','hwrq1')"><span class="ol" style="background:rgba(232,0,168,0.25);color:#FF88DD">A</span>La ballena azul</button>
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'B','B','hwrq1')"><span class="ol" style="background:rgba(232,0,168,0.25);color:#FF88DD">B</span>El guepardo (cheetah)</button>
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'C','B','hwrq1')"><span class="ol" style="background:rgba(232,0,168,0.25);color:#FF88DD">C</span>El perezoso (sloth)</button>
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'D','B','hwrq1')"><span class="ol" style="background:rgba(232,0,168,0.25);color:#FF88DD">D</span>El elefante</button>
+        </div>
+        <div class="fb" id="fb-hwrq1"></div>
+      </div>
+
+      <div class="qblock" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1);margin-bottom:10px">
+        <div class="qnum" style="color:#FF88DD">Pregunta 2</div>
+        <div class="qtext" style="color:#fff">¿Con qué se compara el sonido de la ballena azul?</div>
+        <div class="opts">
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'A','C','hwrq2')"><span class="ol" style="background:rgba(232,0,168,0.25);color:#FF88DD">A</span>Un tren</button>
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'B','C','hwrq2')"><span class="ol" style="background:rgba(232,0,168,0.25);color:#FF88DD">B</span>Un volcán</button>
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'C','C','hwrq2')"><span class="ol" style="background:rgba(232,0,168,0.25);color:#FF88DD">C</span>Un motor de avión (jet engine)</button>
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'D','C','hwrq2')"><span class="ol" style="background:rgba(232,0,168,0.25);color:#FF88DD">D</span>Un trueno</button>
+        </div>
+        <div class="fb" id="fb-hwrq2"></div>
+      </div>
+
+      <div class="qblock" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1)">
+        <div class="qnum" style="color:#FF88DD">Pregunta 3</div>
+        <div class="qtext" style="color:#fff">¿Cómo se describe al perezoso (sloth) en el texto?</div>
+        <div class="opts">
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'A','D','hwrq3')"><span class="ol" style="background:rgba(232,0,168,0.25);color:#FF88DD">A</span>Más rápido que el guepardo</button>
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'B','D','hwrq3')"><span class="ol" style="background:rgba(232,0,168,0.25);color:#FF88DD">B</span>El más ruidoso del océano</button>
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'C','D','hwrq3')"><span class="ol" style="background:rgba(232,0,168,0.25);color:#FF88DD">C</span>Más pesado que cualquier animal terrestre</button>
+          <button class="opt" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)" onclick="co(this,'D','D','hwrq3')"><span class="ol" style="background:rgba(232,0,168,0.25);color:#FF88DD">D</span>Uno de los animales más relajados del mundo</button>
+        </div>
+        <div class="fb" id="fb-hwrq3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAREA WRITING -->
+  <div class="dark-card" style="background:#0A001A;border-color:rgba(119,51,238,0.4)">
+    <div class="dbadge" style="background:#7733EE">✏️ Tarea 3 — Writing</div>
+    <h3>Practica escribiendo en casa</h3>
+    <p>Completa estos ejercicios de escritura con comparativos y superlativos.</p>
+    <div class="dark-inner">
+      <div style="font-size:14px;font-weight:700;color:rgba(255,255,255,0.75);margin-bottom:14px">Parte A — Escribe el comparativo o superlativo correcto:</div>
+
+      <div style="margin-bottom:15px">
+        <div class="wprompt" style="color:rgba(255,255,255,0.65)">1. The Amazon River is _______ (long) river in South America. (superlativo)</div>
+        <input type="text" class="warea" style="height:46px;background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.2);color:#fff" id="hwr1" placeholder="Escribe aquí...">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center">
+          <button class="chkbtn chkbtn-pu" onclick="cf('hwr1',['the longest'],1,'hw')">Verificar ✓</button>
+          <button class="pbt pbt-fu" onclick="speak('The Amazon River is the longest river in South America.')">▶ Audio</button>
+        </div>
+        <div class="fb" id="fb-hwr1"></div>
+      </div>
+
+      <div style="margin-bottom:15px">
+        <div class="wprompt" style="color:rgba(255,255,255,0.65)">2. Winter is _______ (cold) than summer. (comparativo)</div>
+        <input type="text" class="warea" style="height:46px;background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.2);color:#fff" id="hwr2" placeholder="Escribe aquí...">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center">
+          <button class="chkbtn chkbtn-pu" onclick="cf('hwr2',['colder'],2,'hw')">Verificar ✓</button>
+          <button class="pbt pbt-fu" onclick="speak('Winter is colder than summer.')">▶ Audio</button>
+        </div>
+        <div class="fb" id="fb-hwr2"></div>
+      </div>
+
+      <div style="margin-bottom:18px">
+        <div class="wprompt" style="color:rgba(255,255,255,0.65)">3. That movie was _______ (bad) than I expected. (comparativo irregular)</div>
+        <input type="text" class="warea" style="height:46px;background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.2);color:#fff" id="hwr3" placeholder="Escribe aquí...">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center">
+          <button class="chkbtn chkbtn-pu" onclick="cf('hwr3',['worse'],3,'hw')">Verificar ✓</button>
+          <button class="pbt pbt-fu" onclick="speak('That movie was worse than I expected.')">▶ Audio</button>
+        </div>
+        <div class="fb" id="fb-hwr3"></div>
+      </div>
+
+      <div style="font-size:14px;font-weight:700;color:rgba(255,255,255,0.75);margin-bottom:12px">Parte B — Escribe 3 oraciones comparando cosas de tu vida:</div>
+      <textarea class="warea" id="hwfw" rows="5" style="background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.2);color:#fff" placeholder="Ejemplo: My phone is newer than my laptop.&#10;English is easier than I thought.&#10;My city is the most beautiful in the country."></textarea>
+      <div style="text-align:right;font-size:11px;color:rgba(255,255,255,0.35);margin-top:4px" id="hwcc">0 caracteres</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button class="chkbtn chkbtn-pu" onclick="checkHWFW()">Revisar escritura ✓</button>
+        <button class="pbt pbt-fu" onclick="speak(document.getElementById('hwfw').value||'Please write your sentences first.')">▶ Escuchar mi texto</button>
+      </div>
+      <div class="fb" id="fb-hwfw"></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:30px 20px;background:linear-gradient(135deg,var(--blue-xlight),var(--fuchsia-xlight));border-radius:var(--radius);margin-top:8px">
+    <div style="font-size:50px;margin-bottom:10px">🎉</div>
+    <h3 style="font-size:21px;font-weight:900;color:var(--text);margin-bottom:8px">¡Tarea terminada!</h3>
+    <p style="font-size:14px;color:var(--text2);line-height:1.65;max-width:420px;margin:0 auto">¡Increíble! Has completado la clase y la tarea. Recuerda: <strong>la práctica hace al maestro</strong>. ¡Sigue adelante con tu inglés! 🚀</p>
+  </div>
+
+  <div class="bnav">
+    <button class="bprev" onclick="goTo(6)">← Volver al Repaso</button>
+    <button class="bnext" onclick="goTo(0)">🔄 Reiniciar clase</button>
+  </div>
+</section>
+
+<script>
+var cs=0,tot=8;
+var synth=window.speechSynthesis,vv=[];
+function lv(){vv=synth.getVoices();}
+lv();
+if(speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=lv;
+
+function speak(t){
+  if(!synth)return;
+  synth.cancel();
+  var u=new SpeechSynthesisUtterance(t);
+  u.lang='en-US';u.rate=0.87;u.pitch=1.05;
+  var v=vv.find(function(x){return x.lang==='en-US'&&x.name.toLowerCase().indexOf('google')>-1;})||
+         vv.find(function(x){return x.lang==='en-US';})||
+         vv.find(function(x){return x.lang.startsWith('en');});
+  if(v)u.voice=v;
+  synth.speak(u);
+}
+
+var aSt={};
+function playAudio(bid,wid,txt){
+  var b=document.getElementById(bid),w=document.getElementById(wid);
+  if(!b||!w)return;
+  if(aSt[bid]){synth.cancel();b.textContent='▶';w.classList.add('paused');aSt[bid]=false;return;}
+  aSt[bid]=true;b.textContent='⏸';w.classList.remove('paused');
+  var u=new SpeechSynthesisUtterance(txt);
+  u.lang='en-US';u.rate=0.84;u.pitch=1.0;
+  var v=vv.find(function(x){return x.lang==='en-US'&&x.name.toLowerCase().indexOf('google')>-1;})||
+         vv.find(function(x){return x.lang==='en-US';})||
+         vv.find(function(x){return x.lang.startsWith('en');});
+  if(v)u.voice=v;
+  u.onend=u.onerror=function(){b.textContent='▶';w.classList.add('paused');aSt[bid]=false;};
+  synth.speak(u);
+}
+
+var listenText="Hey, I'm thinking about buying a new phone. Which one is better, the X20 or the Z5? The Z5 is definitely better than the X20. It has a bigger screen and a faster camera. But is the Z5 more expensive than the X20? Yes, it's more expensive. But honestly, it's the best phone on the market right now. What about the Y3? Some people say it's the cheapest option. True, but it's also the slowest of the three. You get what you pay for!";
+var readText="New York and Los Angeles are two of the most famous cities in the United States. Many people compare them all the time. New York is older than Los Angeles. Its buildings are taller than those in LA. New York is also colder than Los Angeles in winter. Los Angeles, on the other hand, has better weather than New York. The summers in LA are hotter than in New York, but also drier than in New York. Both cities are very busy, but New York is more crowded than Los Angeles. However, Los Angeles has the worst traffic in the country! For many people, New York is the most exciting city in the world. But others say Los Angeles is the sunniest and the most relaxed place to live.";
+var hwListenText="I'm so hungry! Which restaurant is better, Mario's or Spice House? Spice House is definitely better. The food is more delicious and the service is friendlier. But is it more expensive than Mario's? A little, but it's worth it. Mario's is the cheapest place around, but also the noisiest. OK, let's go to Spice House then. Is it far? No, it's closer than Mario's. It's the nearest restaurant to the park!";
+var hwReadText="Animals are fascinating. Some are bigger than a house, and others are the smallest creatures on Earth. The blue whale is heavier than any land animal. It is also the loudest animal in the ocean. Its sound is more powerful than a jet engine! The cheetah is faster than all other land animals. It is the fastest runner on land, reaching up to 70 miles per hour. On the other hand, the sloth is slower than almost every other mammal. In fact, it is one of the most relaxed animals in the world.";
+
+function goTo(n){
+  document.querySelectorAll('.sec').forEach(function(s,i){s.classList.toggle('active',i===n);});
+  document.querySelectorAll('.nb').forEach(function(b,i){b.classList.toggle('active',i===n);});
+  cs=n;upProg();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function upProg(){
+  var p=Math.round((cs/(tot-1))*100);
+  document.getElementById('pf').style.width=p+'%';
+  document.getElementById('pp').textContent=p+'%';
+}
+function fc(id){document.getElementById(id).classList.toggle('flipped');}
+
+function co(el,chosen,correct,qid){
+  var par=el.closest('.opts'),btns=par.querySelectorAll('.opt');
+  btns.forEach(function(b){b.disabled=true;});
+  var fb=document.getElementById('fb-'+qid);if(!fb)return;
+  if(chosen===correct){el.classList.add('ok');fb.className='fb show good';fb.innerHTML='✅ ¡Correcto! ¡Muy bien!';}
+  else{el.classList.add('bad');fb.className='fb show bad';fb.innerHTML='❌ No es correcto. Vuelve a revisar el texto y el audio.';
+    btns.forEach(function(b){var l=b.querySelector('.ol');if(l&&l.textContent===correct)b.classList.add('ok');});}
+}
+
+function cf(iid,answers,num,pfx){
+  var inp=document.getElementById(iid);
+  var fbid=pfx?'fb-'+pfx+'r'+num:'fb-wr'+num;
+  var fb=document.getElementById(fbid);
+  if(!inp||!fb)return;
+  var v=inp.value.trim().toLowerCase().replace(/[?.!,]/g,'');
+  var ok=answers.some(function(a){return v===a.toLowerCase().replace(/[?.!,]/g,'');});
+  if(ok){fb.className='fb show good';fb.innerHTML='✅ ¡Excelente! Respuesta correcta.';inp.style.borderColor='#22C55E';}
+  else{fb.className='fb show bad';fb.innerHTML='❌ Revisa las reglas. Recuerda: adjetivo corto → +er/+est; adjetivo largo → more/the most; irregulares: better/best, worse/worst.';inp.style.borderColor='#EF4444';}
+}
+
+function checkFW(){
+  var t=document.getElementById('fw').value.trim().toLowerCase();
+  var fb=document.getElementById('fb-fw');if(!fb)return;
+  var comp=t.indexOf(' than ')>-1;
+  var sup=t.indexOf('the most ')>-1||t.indexOf('the best')>-1||t.indexOf('the worst')>-1||/the \w+est/.test(t);
+  var lines=t.split('\n').filter(function(l){return l.trim().length>5;});
+  if(lines.length>=2&&(comp||sup)){fb.className='fb show good';fb.innerHTML='✅ ¡Genial! Veo comparativos y/o superlativos en tus oraciones. ¡Sigue así!';}
+  else if(!comp&&!sup){fb.className='fb show bad';fb.innerHTML='❌ No veo palabras de comparación. Recuerda usar: ...er than, more...than, the...est, the most...';}
+  else{fb.className='fb show info';fb.innerHTML='💡 ¡Buen intento! Intenta escribir las 3 oraciones completas usando comparativos o superlativos.';}
+}
+
+function checkHWFW(){
+  var t=document.getElementById('hwfw').value.trim().toLowerCase();
+  var fb=document.getElementById('fb-hwfw');if(!fb)return;
+  var comp=t.indexOf(' than ')>-1;
+  var sup=t.indexOf('the most ')>-1||t.indexOf('the best')>-1||t.indexOf('the worst')>-1||/the \w+est/.test(t);
+  var lines=t.split('\n').filter(function(l){return l.trim().length>5;});
+  if(lines.length>=2&&(comp||sup)){fb.className='fb show good';fb.innerHTML='✅ ¡Perfecto! Usaste comparativos o superlativos correctamente. ¡Buen trabajo en casa!';}
+  else if(!comp&&!sup){fb.className='fb show bad';fb.innerHTML='❌ No veo comparativos ni superlativos. Usa: ...er than, more...than, the most..., the...est.';}
+  else{fb.className='fb show info';fb.innerHTML='💡 ¡Casi! Escribe las 3 oraciones completas con comparativos o superlativos.';}
+}
+
+function goHome(){
+  goTo(6);
+  setTimeout(function(){var c=document.getElementById('congrats');if(c)c.style.display='block';},300);
+}
+
+document.getElementById('fw').addEventListener('input',function(){document.getElementById('cc').textContent=this.value.length+' caracteres';});
+document.getElementById('hwfw').addEventListener('input',function(){document.getElementById('hwcc').textContent=this.value.length+' caracteres';});
+upProg();
+</script>
